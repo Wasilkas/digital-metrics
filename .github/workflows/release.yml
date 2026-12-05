@@ -23,7 +23,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main  # Release the current tip of main, not the commit that started the run.
           fetch-depth: 0
@@ -41,7 +41,7 @@ jobs:
             'chore(release): '*) echo 'released=true' >> "$GITHUB_OUTPUT" ;;
             *) echo 'released=false' >> "$GITHUB_OUTPUT" ;;
           esac
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.tip.outputs.released == 'false'
         with:
           version: '0.11.32'
